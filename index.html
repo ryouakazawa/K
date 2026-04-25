@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    img {
+        width: 200px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    img:hover {
+        transform: scale(1.1);
+    }
+
+    #letter {
+        opacity: 0;
+        visibility: hidden;
+        margin-top: 30px;
+        padding: 20px;
+        background: #111;
+        border-radius: 10px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        text-align: left;
+        transition: opacity 1s ease;
+    }
+
+    #letter.show {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Click ↓</h2>
+
+<img src="k.gif" onclick="startLetter()" alt="Clickable GIF">
+
+<div id="letter">
+    <h3>K is for <b>Knots</b></h3>
+    <p id="text"></p>
+</div>
+
+    <div class="video-link">
+        <p>There’s something I want you to listen to:</p>
+        <a href="https://www.youtube.com/watch?v=xBJ4YkQq1i8&list=RDxBJ4YkQq1i8&start_radio=1" target="_blank">
+            Click here to watch
+        </a>
+    </div>
+
+<script>
+const message = `Sometimes I find myself trying to understand you the way someone studies something rare and intricate, something that doesn’t give itself away all at once.
+
+You’re not simple, not in the way that can be figured out in a single moment or explained in a few words. You feel more like a knot I can’t easily undo, not frustrating, not impossible in a hopeless sense, but layered, deliberate, and worth the patience it takes to understand.
+
+Every time I think I’ve traced one thread, I discover there’s more beneath it. A deeper reason, a quieter feeling, something that asks me to slow down and pay closer attention. And strangely, I don’t mind that at all. In fact, I think that’s part of what draws me closer.
+
+Because you’re not something to be rushed through or solved carelessly.
+
+You’re someone to be understood over time.
+
+And I know I won’t always get it right. There will be moments where I misunderstand, where I miss something important, where I have to go back and try again. But I don’t see that as a reason to stop. If anything, it makes me more certain that you’re worth the effort it takes to truly know you.
+
+So I’ll keep learning you. Patiently, carefully, piece by piece.
+
+Not because I need to “solve” you, but because I want to understand you in a way that feels real and complete, as much as I can.
+
+And I’m not going anywhere in the process.`;
+
+let index = 0;
+
+function typeWriter() {
+    if (index < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 25);
+    }
+}
+
+function startLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.add("show");
+
+    if (index === 0) {
+        typeWriter();
+    }
+}
+</script>
+
+</body>
+</html>
